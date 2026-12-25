@@ -44,6 +44,7 @@ MiniHarness 项目的目录结构如下，各包的 `__init__.py` 从略：
 ```text
 lab/
 ├── pyproject.toml                     # 项目配置和依赖
+├── uv.lock                            # 跨平台依赖锁文件
 ├── pytest.ini                         # pytest 配置
 ├── conftest.py                        # pytest 公共设置
 ├── .env.example                       # 环境变量示例
@@ -359,10 +360,9 @@ lab/
 git clone https://github.com/yeasy/harness_engineering_guide.git
 cd harness_engineering_guide/lab
 
-# 创建虚拟环境并安装
-python -m venv venv
-source venv/bin/activate  # Windows: venv\Scripts\activate
-pip install -e ".[dev]"
+# 安装 uv（https://docs.astral.sh/uv/getting-started/installation/）
+# 根据 uv.lock 创建虚拟环境，并安装项目与 dev 依赖
+uv sync --locked
 ```
 
 MiniHarness 兼容所有 OpenAI API 格式的 LLM 服务。复制 `.env.example` 并配置：
@@ -384,24 +384,24 @@ export LLM_API_KEY="ollama" LLM_BASE_URL="http://localhost:11434/v1" LLM_MODEL="
 
 ```bash
 # 命令行传入任务
-python examples/simple_agent.py "读取 README.md 并总结项目"
+uv run python examples/simple_agent.py "读取 README.md 并总结项目"
 
 # 交互式输入
-python examples/simple_agent.py
+uv run python examples/simple_agent.py
 ```
 
 #### 运行测试
 
 ```bash
 # 全部测试
-pytest tests/ -v
+uv run pytest tests/ -v
 
 # 只跑某个模块
-pytest tests/unit/test_security.py -v
-pytest tests/integration/ -v
+uv run pytest tests/unit/test_security.py -v
+uv run pytest tests/integration/ -v
 
 # 覆盖率报告
-pytest tests/ --cov=mini_harness --cov-report=html
+uv run pytest tests/ --cov=mini_harness --cov-report=html
 ```
 
 ### 使用 MiniHarness 库

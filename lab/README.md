@@ -4,26 +4,31 @@
 
 ## 快速开始
 
+项目使用 [uv](https://docs.astral.sh/uv/) 管理 Python 环境和依赖，精确解析结果记录在 `uv.lock` 中。
+
 ```bash
-# 创建虚拟环境并安装
-python3 -m venv venv
-source venv/bin/activate
-pip install -e ".[dev]"
+# 进入项目目录
+cd lab
+
+# 根据锁文件创建 .venv，并安装项目及 dev 依赖组
+uv sync --locked
 
 # 配置 LLM（复制并编辑 .env）
 cp .env.example .env
 
 # 运行示例智能体（默认只开放只读文件工具）
-python examples/simple_agent.py "读取 README.md 并总结项目"
+uv run python examples/simple_agent.py "读取 README.md 并总结项目"
 
 # 运行全部测试
-pytest tests/ --cov=mini_harness --cov-fail-under=80
+uv run pytest tests/ --cov=mini_harness --cov-fail-under=80
 
 # 运行与 CI 相同的静态检查和发行包构建
-python -m mypy mini_harness
-python -m pylint mini_harness
-python -m build
+uv run python -m mypy mini_harness
+uv run python -m pylint mini_harness
+uv run python -m build
 ```
+
+`uv sync` 会根据 `pyproject.toml` 与 `uv.lock` 自动创建或更新 `.venv`，无需手动激活虚拟环境。修改依赖时使用 `uv add "包名==版本"`（开发依赖加 `--dev`）或 `uv remove "包名"`，随后一并提交 `pyproject.toml` 和 `uv.lock`；使用 `uv run <命令>` 即可在项目环境中执行。
 
 MiniHarness 兼容所有 OpenAI API 格式的 LLM 服务（OpenAI、DeepSeek、通义千问、Ollama 等），详见 `.env.example`。
 
@@ -32,6 +37,7 @@ MiniHarness 兼容所有 OpenAI API 格式的 LLM 服务（OpenAI、DeepSeek、�
 ```text
 lab/
 ├── pyproject.toml       # 项目配置和依赖
+├── uv.lock              # 跨平台依赖锁文件
 ├── .env.example         # 环境变量示例
 ├── README.md            # 本文件
 ├── mini_harness/        # 源代码包

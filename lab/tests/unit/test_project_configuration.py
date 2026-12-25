@@ -25,7 +25,7 @@ def test_runtime_and_dev_dependencies_are_exactly_pinned():
 
     build_requirements = project["build-system"]["requires"]
     runtime = project["project"]["dependencies"]
-    development = project["project"]["optional-dependencies"]["dev"]
+    development = project["dependency-groups"]["dev"]
 
     assert all("==" in requirement for requirement in build_requirements)
     assert all("==" in requirement for requirement in runtime)
@@ -48,10 +48,12 @@ def test_ci_matrix_covers_supported_and_current_python_with_all_quality_gates():
     workflow = (WORKFLOWS / "ci.yaml").read_text(encoding="utf-8")
 
     assert 'python-version: ["3.11", "3.14"]' in workflow
+    assert "uv sync --locked" in workflow
+    assert "lab/uv.lock" in workflow
     assert "--cov-fail-under=80" in workflow
-    assert "python -m mypy mini_harness" in workflow
-    assert "python -m pylint mini_harness" in workflow
-    assert "python -m build" in workflow
+    assert "uv run --locked python -m mypy mini_harness" in workflow
+    assert "uv run --locked python -m pylint mini_harness" in workflow
+    assert "uv run --locked python -m build" in workflow
     assert "test_mcp_lifecycle.py" in workflow
     assert "tools/render_mermaid.py" in workflow
     assert "tools/render_mermaid.py --book-dir . --svg-out dist/mermaid --strict" in workflow

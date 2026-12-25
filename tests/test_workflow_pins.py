@@ -40,6 +40,7 @@ ALLOWED_ACTIONS = frozenset(
         "actions/checkout",
         "actions/setup-python",
         "actions/upload-artifact",
+        "astral-sh/setup-uv",
         "browser-actions/setup-chrome",
         "dependabot/fetch-metadata",
         "pandoc/actions/setup",

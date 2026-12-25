@@ -24,7 +24,7 @@ dependencies = [
     "mcp==2.2.0",
 ]
 
-[project.optional-dependencies]
+[dependency-groups]
 dev = [
     "pytest==9.1.1",
     "pytest-asyncio==1.4.0",
@@ -58,6 +58,12 @@ python_version = "3.11"
 warn_return_any = true
 warn_unused_configs = true
 disallow_untyped_defs = false
+
+[tool.uv]
+# rpds-py 2026.12 uses PEP 695 syntax in stubs that mypy rejects when
+# python_version is pinned to the project's 3.11 minimum. This release supports
+# Python 3.11-3.14 and keeps type checking enabled across the CI matrix.
+constraint-dependencies = ["rpds-py==2026.9.1"]
 
 [tool.pylint.main]
 fail-under = 9.0

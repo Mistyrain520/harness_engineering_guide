@@ -29,6 +29,7 @@ SKIP_DIRS = {
     ".mdpress",
     ".mypy_cache",
     ".pytest_cache",
+    ".venv",
     ".vuepress",
     "_book",
     "_site",
@@ -37,6 +38,7 @@ SKIP_DIRS = {
     "mcp_cache",
     "node_modules",
     "output",
+    "venv",
 }
 
 FENCE_RE = re.compile(r"^[ \t]{0,3}(?:>[ \t]?)*(`{3,}|~{3,})(.*)$")

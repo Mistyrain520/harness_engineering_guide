@@ -44,6 +44,7 @@ The MiniHarness directory structure is shown below. Each package’s `__init__.p
 ```text
 lab/
 ├── pyproject.toml                     # Project configuration and dependencies
+├── uv.lock                            # Cross-platform dependency lock file
 ├── pytest.ini                         # pytest configuration
 ├── conftest.py                        # Shared pytest setup
 ├── .env.example                       # Sample environment variables
@@ -359,10 +360,9 @@ lab/
 git clone https://github.com/yeasy/harness_engineering_guide.git
 cd harness_engineering_guide/lab
 
-# Create a virtual environment and install the package
-python -m venv venv
-source venv/bin/activate  # Windows: venv\Scripts\activate
-pip install -e ".[dev]"
+# Install uv (https://docs.astral.sh/uv/getting-started/installation/)
+# Create the virtual environment from uv.lock and install the project with dev dependencies
+uv sync --locked
 ```
 
 MiniHarness works with any LLM service that supports the OpenAI API format. Copy `.env.example` and configure the service:
@@ -384,24 +384,24 @@ export LLM_API_KEY="ollama" LLM_BASE_URL="http://localhost:11434/v1" LLM_MODEL="
 
 ```bash
 # Pass a task on the command line
-python examples/simple_agent.py "Read README.md and summarize the project"
+uv run python examples/simple_agent.py "Read README.md and summarize the project"
 
 # Enter a task interactively
-python examples/simple_agent.py
+uv run python examples/simple_agent.py
 ```
 
 #### Running Tests
 
 ```bash
 # Run all tests
-pytest tests/ -v
+uv run pytest tests/ -v
 
 # Run tests for a specific module or directory
-pytest tests/unit/test_security.py -v
-pytest tests/integration/ -v
+uv run pytest tests/unit/test_security.py -v
+uv run pytest tests/integration/ -v
 
 # Generate a coverage report
-pytest tests/ --cov=mini_harness --cov-report=html
+uv run pytest tests/ --cov=mini_harness --cov-report=html
 ```
 
 ### Using the MiniHarness Library
